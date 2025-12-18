@@ -54,7 +54,7 @@ object TP3Ex1:
 
   def compatible(donor: BloodGroup, recipient: BloodGroup): Boolean = 
     (donor, recipient) match
-      case (BloodGroup.Group(x,y), BloodGroup.Group(u,v)) =>
+      case (BloodGroup.Group(x,y), BloodGroup.Group(u,v)) => 
         compatibleABO(x, u) && compatibleRh(y,v)
 
 object TP3Ex2:
@@ -68,7 +68,13 @@ object TP3Ex2:
     case Mult(e1: ArithExpr, e2: ArithExpr)
 
   /* Définissez une fonction pour évaluer une expression arithmétique. */
-  def eval(e: ArithExpr): Double = ???
+  def eval(e: ArithExpr): Double =
+    e match 
+      case ArithExpr.Constant(v) => v
+      case ArithExpr.Neg(e) => - eval(e)
+      case ArithExpr.Add(e1, e2) => eval(e1) + eval(e2)
+      case ArithExpr.Sub(e1, e2) => eval(e1) - eval(e2)
+      case ArithExpr.Mult(e1, e2) => eval(e1) * eval(e2)
 
 
 object TP3Ex3:
@@ -79,7 +85,10 @@ object TP3Ex3:
    * - x :: xs (avec x: A et xs: List[A]) */
 
   /* Retourne la longueur de la liste */
-  def length(l: List[Any]): Int = ???
+  def length(l: List[Any]): Int = 
+    l match
+      case null => 0
+      case _ => length(l)
 
   /* Retourne 'true ' si et seulement si x est contenu dans l */
   def elem[A](x: A, l: List[A]): Boolean = ???
