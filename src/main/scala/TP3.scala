@@ -7,25 +7,55 @@ object TP3Ex1:
    * deux systèmes on obtient donc 8 possibilités. Créez un ou plusieurs types de données pour modéliser les groupes
    * sanguins. */
 
-  /* Remplacez cette déclaration de type par une définition utilisant 'enum'*/
-  type BloodGroup = Nothing
+  enum ABOGroup:
+    case A
+    case B
+    case AB
+    case O
+
+  enum RhGroup:
+    case Plus, Minus
+
+  enum BloodGroup:
+    case Group(abo: ABOGroup, rg: RhGroup)
+
+  // Alternative
+  // type BloodGroup = (ABOGroup, RHGroup)
 
   /* Complétez la fonction suivante */
   def valueOf(s: String): BloodGroup = s match
-    case "A+" => ???
-    case "B+" => ???
-    case "AB+" => ???
-    case "O+" => ???
-    case "A-" => ???
-    case "B-" => ???
-    case "AB-" => ???
-    case "O-" => ???
+    
+    case "A+" => BloodGroup.Group(ABOGroup.A, RhGroup.Plus)
+    case "B+" => BloodGroup.Group(ABOGroup.B, RhGroup.Plus)
+    case "AB+" => BloodGroup.Group(ABOGroup.AB, RhGroup.Plus)
+    case "O+" => BloodGroup.Group(ABOGroup.O, RhGroup.Plus)
+
+    case "A-" => BloodGroup.Group(ABOGroup.A, RhGroup.Minus)
+    case "B-" => BloodGroup.Group(ABOGroup.B, RhGroup.Minus)
+    case "AB-" => BloodGroup.Group(ABOGroup.AB, RhGroup.Minus)
+    case "O-" => BloodGroup.Group(ABOGroup.O, RhGroup.Minus)
+
     case _ => throw new IllegalArgumentException
 
   /* Définissez une fonction qui retourne 'true' si et seulement si la transfusion de sang de type 'donor' est possible
    * pour un receveur de type 'recipient' (cf. https://fr.wikipedia.org/wiki/Groupe_sanguin#Compatibilit%C3%A9) */
-  def compatible(donor: BloodGroup, recipient: BloodGroup): Boolean = ???
+  def compatibleABO(donor: ABOGroup, recipient: ABOGroup): Boolean = 
+    donor match
+      case ABOGroup.O => true
+      case _ => 
+        recipient match
+          case ABOGroup.AB => true
+          case _ => donor == recipient
 
+  def compatibleRh(donor: RhGroup, recipient: RhGroup): Boolean = 
+    donor match
+      case RhGroup.Minus => true
+      case _ => donor == recipient
+
+  def compatibleRh(donor: BloodGroup, recipient: BloodGroup): Boolean = 
+    (donor, recipient) match
+      case (BloodGroup.Group(x,y), BloodGroup.Group(u,v)) =>
+        compatibleABO(x, u) && compatibleRh(y,v)
 
 object TP3Ex2:
 
