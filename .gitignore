@@ -1,4 +1,15 @@
 project/*
+project
 .bsp/*
-.idea/*
 target/*
+target
+
+# IDE
+.idea
+.idea/*
+.vscode
+
+# Scala
+.scalafmt.conf
+.bloop
+.metals
