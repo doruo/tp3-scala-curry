@@ -52,7 +52,7 @@ object TP3Ex1:
       case RhGroup.Minus => true
       case _ => donor == recipient
 
-  def compatibleRh(donor: BloodGroup, recipient: BloodGroup): Boolean = 
+  def compatible(donor: BloodGroup, recipient: BloodGroup): Boolean = 
     (donor, recipient) match
       case (BloodGroup.Group(x,y), BloodGroup.Group(u,v)) =>
         compatibleABO(x, u) && compatibleRh(y,v)
